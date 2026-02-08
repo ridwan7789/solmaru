@@ -2,94 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* MARU Brand Colors */
+    --background: 120 20% 96%;
+    --foreground: 140 30% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 140 30% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 140 30% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* MARU Green */
+    --primary: 140 65% 36%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Yellow highlight */
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 30 80% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 120 10% 90%;
+    --muted-foreground: 140 10% 40%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Neon green accent */
+    --accent: 120 80% 45%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 140 20% 80%;
+    --input: 140 20% 80%;
+    --ring: 140 65% 36%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
+
+    /* MARU custom tokens */
+    --maru-green: 140 65% 36%;
+    --maru-neon: 120 100% 50%;
+    --maru-yellow: 45 100% 55%;
+    --maru-gold: 42 90% 55%;
+    --maru-purple: 270 80% 60%;
+    --maru-cyan: 180 80% 55%;
+    --maru-orange: 25 95% 55%;
+
+    /* Gradients */
+    --gradient-solana: linear-gradient(135deg, hsl(270 80% 60%), hsl(180 80% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(270 80% 45%), hsl(200 80% 50%), hsl(180 80% 55%));
+    --gradient-maru: linear-gradient(135deg, hsl(140 65% 36%), hsl(120 80% 45%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 90% 55%), hsl(35 100% 60%));
+
+    /* Shadows */
+    --shadow-maru: 0 8px 30px -5px hsl(140 65% 36% / 0.4);
+    --shadow-neon: 0 0 20px hsl(120 100% 50% / 0.3), 0 0 60px hsl(120 100% 50% / 0.1);
+    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.1);
+    --shadow-sticker: 4px 4px 0px hsl(140 30% 10%);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -101,5 +77,238 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.04em;
+  }
+}
+
+@layer components {
+  .maru-heading {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.05em;
+    text-shadow: 3px 3px 0px hsl(var(--maru-green) / 0.3);
+  }
+
+  .maru-heading-white {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.05em;
+    text-shadow: 3px 3px 0px hsl(0 0% 0% / 0.3);
+  }
+
+  .gradient-solana {
+    background: var(--gradient-solana);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-maru {
+    background: var(--gradient-maru);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .sticker-card {
+    @apply rounded-2xl border-[3px] border-foreground bg-card p-6;
+    box-shadow: var(--shadow-sticker);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sticker-card:hover {
+    transform: rotate(-1deg) scale(1.03);
+    box-shadow: 6px 6px 0px hsl(var(--maru-green));
+  }
+
+  .maru-btn {
+    @apply inline-flex items-center gap-2 rounded-2xl border-[3px] border-foreground px-8 py-4 text-lg font-extrabold transition-all duration-200;
+    box-shadow: var(--shadow-sticker);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .maru-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 6px 6px 0px hsl(var(--maru-green));
+  }
+
+  .maru-btn:active {
+    transform: translateY(0px) scale(0.98);
+    box-shadow: 2px 2px 0px hsl(var(--maru-green));
+  }
+
+  .maru-btn-primary {
+    @apply maru-btn bg-primary text-primary-foreground;
+  }
+
+  .maru-btn-secondary {
+    @apply maru-btn bg-secondary text-secondary-foreground;
+  }
+
+  .maru-btn-accent {
+    @apply maru-btn bg-accent text-accent-foreground;
+  }
+
+  .maru-btn-outline {
+    @apply maru-btn bg-card text-foreground;
+  }
+
+  .speech-bubble {
+    @apply relative rounded-2xl border-[3px] border-foreground bg-card px-6 py-3;
+    box-shadow: var(--shadow-sticker);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid hsl(var(--foreground));
+  }
+
+  .section-white {
+    @apply bg-card;
+  }
+
+  .section-green {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px hsl(var(--foreground));
+    paint-order: stroke fill;
+  }
+}
+
+@layer utilities {
+  .text-maru-green {
+    color: hsl(var(--maru-green));
+  }
+
+  .text-maru-yellow {
+    color: hsl(var(--maru-yellow));
+  }
+
+  .text-maru-neon {
+    color: hsl(var(--maru-neon));
+  }
+
+  .text-maru-purple {
+    color: hsl(var(--maru-purple));
+  }
+
+  .text-maru-cyan {
+    color: hsl(var(--maru-cyan));
+  }
+
+  .text-maru-gold {
+    color: hsl(var(--maru-gold));
+  }
+
+  .bg-maru-green {
+    background-color: hsl(var(--maru-green));
+  }
+
+  .bg-maru-yellow {
+    background-color: hsl(var(--maru-yellow));
+  }
+
+  .bg-maru-neon {
+    background-color: hsl(var(--maru-neon));
+  }
+
+  .bg-maru-purple {
+    background-color: hsl(var(--maru-purple));
+  }
+
+  .bg-maru-cyan {
+    background-color: hsl(var(--maru-cyan));
+  }
+
+  .bg-maru-gold {
+    background-color: hsl(var(--maru-gold));
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(3deg); }
+  75% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(120 100% 50% / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(120 100% 50% / 0.5), 0 0 80px hsl(120 100% 50% / 0.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  25% { transform: scaleY(1.1) scaleX(0.95); opacity: 0.9; }
+  50% { transform: scaleY(0.95) scaleX(1.05); opacity: 1; }
+  75% { transform: scaleY(1.05) scaleX(0.98); opacity: 0.95; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+.animate-bounce-gentle { animation: bounce-gentle 2s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-flame { animation: flame-flicker 0.5s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--maru-green));
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
 }
