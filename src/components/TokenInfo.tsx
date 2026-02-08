@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const tokenData = [
   { label: "Chain", value: "Solana ⚡" },
   { label: "Symbol", value: "$MARU 🐊" },
-  { label: "Supply", value: "TBD 🤫" },
+  { label: "Supply", value: "1.000.000.000" },
   { label: "Vibe", value: "Meme 😎" },
 ];
 
