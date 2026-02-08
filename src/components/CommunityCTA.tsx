@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
+import { XIcon, TelegramIcon, GlobeIcon } from "@/components/SocialIcons";
 
 const socials = [
-  { label: "𝕏", href: "#", emoji: "🐦" },
-  { label: "Telegram", href: "#", emoji: "💬" },
-  { label: "Website", href: "#", emoji: "🌐" },
+  { label: "Twitter", href: "#", icon: XIcon },
+  { label: "Telegram", href: "#", icon: TelegramIcon },
+  { label: "Website", href: "#", icon: GlobeIcon },
 ];
 
 const CommunityCTA = () => {
@@ -38,7 +39,8 @@ const CommunityCTA = () => {
                 transition={{ delay: i * 0.15 }}
                 whileHover={{ y: -5, scale: 1.08 }}
               >
-                {social.emoji} {social.label}
+                <social.icon size={24} />
+                <span>{social.label}</span>
               </motion.a>
             ))}
           </div>

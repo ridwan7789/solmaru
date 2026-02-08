@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import maruMascot from "@/assets/maru-mascot.jpeg";
+import { XIcon, TelegramIcon, DexScreenerIcon } from "@/components/SocialIcons";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -41,30 +42,33 @@ const Navbar = () => {
           </a>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-5">
             <a
               href="#"
-              className={`font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
+              className={`flex items-center gap-2 font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
                 scrolled ? "text-foreground" : "text-primary-foreground"
               }`}
             >
-              𝕏 Twitter
+              <XIcon size={18} />
+              <span>Twitter</span>
             </a>
             <a
               href="#"
-              className={`font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
+              className={`flex items-center gap-2 font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
                 scrolled ? "text-foreground" : "text-primary-foreground"
               }`}
             >
-              💬 Telegram
+              <TelegramIcon size={18} />
+              <span>Telegram</span>
             </a>
             <a
               href="#"
-              className={`font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
+              className={`flex items-center gap-2 font-nunito font-extrabold text-sm transition-colors hover:text-maru-green ${
                 scrolled ? "text-foreground" : "text-primary-foreground"
               }`}
             >
-              📊 Chart
+              <DexScreenerIcon size={18} />
+              <span>Chart</span>
             </a>
             <a href="#" className="maru-btn-primary text-sm !px-6 !py-2">
               🚀 Buy $MARU
@@ -93,14 +97,17 @@ const Navbar = () => {
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               transition={{ duration: 0.2 }}
             >
-              <a href="#" className="font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
-                𝕏 Twitter
+              <a href="#" className="flex items-center gap-3 font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
+                <XIcon size={20} />
+                <span>Twitter</span>
               </a>
-              <a href="#" className="font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
-                💬 Telegram
+              <a href="#" className="flex items-center gap-3 font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
+                <TelegramIcon size={20} />
+                <span>Telegram</span>
               </a>
-              <a href="#" className="font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
-                📊 Chart
+              <a href="#" className="flex items-center gap-3 font-nunito font-extrabold text-foreground py-2 px-4 rounded-xl hover:bg-muted">
+                <DexScreenerIcon size={20} />
+                <span>Chart</span>
               </a>
               <a href="#" className="maru-btn-primary text-center justify-center !py-3">
                 🚀 Buy $MARU

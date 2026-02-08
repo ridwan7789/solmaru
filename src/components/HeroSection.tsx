@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import maruMascot from "@/assets/maru-mascot.jpeg";
+import { TelegramIcon, DexScreenerIcon } from "@/components/SocialIcons";
 
 const FloatingCoin = ({ className, delay = 0 }: { className?: string; delay?: number }) => (
   <motion.div
@@ -87,11 +88,11 @@ const HeroSection = () => {
               <a href="#" className="maru-btn bg-maru-yellow text-foreground text-xl">
                 🚀 Buy $MARU
               </a>
-              <a href="#" className="maru-btn-outline text-xl">
-                📊 Chart
+              <a href="#" className="maru-btn-outline text-xl flex items-center gap-2">
+                <DexScreenerIcon size={22} /> Chart
               </a>
-              <a href="#" className="maru-btn bg-maru-cyan text-foreground text-xl">
-                💬 Telegram
+              <a href="#" className="maru-btn bg-maru-cyan text-foreground text-xl flex items-center gap-2">
+                <TelegramIcon size={22} /> Telegram
               </a>
             </motion.div>
           </motion.div>
